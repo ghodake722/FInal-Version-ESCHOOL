@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="eSchool Central Management Console - Master Administration Portal.">
+    <title>eSchool - Administrator Management Console</title>
+
+    <!-- Client-Side Authorization Guard -->
+    <script>
+        (function () {
+            const token = localStorage.getItem('token') || sessionStorage.getItem('auth_token');
+            const role = localStorage.getItem('user_role') || sessionStorage.getItem('auth_role');
+            if (!token || role !== 'Administrator') {
+                window.location.replace('login.html?role=Administrator');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=swap"
+        rel="stylesheet">
+
+    <!-- Admin Stylesheet -->
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/admin.css">
+</head>
+
+<body>
+
+    <!-- Header Bar -->
+    <header class="admin-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="/public/home.html" class="brand-icon-btn" aria-label="Return to Portal Home"
+                    title="Return to Portal Home">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                </a>
+                <img src="/logo.png" alt="eSchool Logo" class="brand-logo-img" onerror="this.style.display='none';">
+                <h1 class="brand-title">Administrator Management Console</h1>
+            </div>
+
+            <div class="header-actions">
+                <div class="admin-role-badge" id="adminRoleDisplay">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">admin_panel_settings</span>
+                    <span id="adminUsernameBadge">Welcome,Admin</span>
+                </div>
+                <button type="button" id="adminWipeBtn" class="btn-danger-action"
+                    style="margin-right: 4px;" title="Factory Reset">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">warning</span>
+                    <span>Factory Reset</span>
+                </button>
+                <button type="button" id="adminLogoutBtn" class="btn-logout" title="Sign Out of Console">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">logout</span>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="admin-main">
+
+        <!-- Live KPI Summary Metric Cards -->
+        <section class="kpi-grid" aria-label="System Metrics Summary">
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-teachers">
+                    <span class="material-symbols-outlined">cast_for_education</span>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="kpiTeachersCount">--</span>
+                    <span class="kpi-label">Active Faculty</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-students">
+                    <span class="material-symbols-outlined">school</span>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="kpiStudentsCount">--</span>
+                    <span class="kpi-label">Enrolled Students</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-sections">
+                    <span class="material-symbols-outlined">class</span>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="kpiSectionsCount">--</span>
+                    <span class="kpi-label">Configured Sections</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-attendance">
+                    <span class="material-symbols-outlined">fact_check</span>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="kpiAttendanceRate">--</span>
+                    <span class="kpi-label">Today's Attendance</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STRICT 3-ITEM TOP NAVIGATION MENU -->
+        <nav class="tabs-navigation-bar" role="tablist" aria-label="Admin Modules">
+            <button type="button" class="nav-tab-btn active" data-tab="teachers" id="tabBtnTeachers" role="tab"
+                aria-selected="true">
+                <span class="material-symbols-outlined">group</span>
+                <span>Teacher Directory</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-tab="sections" id="tabBtnSections" role="tab"
+                aria-selected="false">
+                <span class="material-symbols-outlined">view_cozy</span>
+                <span>Sections &amp; Grades</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-tab="attendance" id="tabBtnAttendance" role="tab"
+                aria-selected="false">
+                <span class="material-symbols-outlined">checklist</span>
+                <span>Attendance Log</span>
+            </button>
+        </nav>
+
+        <!-- Content Container -->
+        <div class="glass-panel">
+
+            <!-- 1. TEACHER DIRECTORY PANEL -->
+            <section id="panelTeachers" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnTeachers">
+                <div class="section-toolbar">
+                    <div class="toolbar-title-group">
+                        <h2>Teacher Directory &amp; Class Assignment</h2>
+                        <p>Live faculty records from <code>teachers_db.teachers</code> &amp; section bindings</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <div class="search-input-box">
+                            <span class="material-symbols-outlined search-icon">search</span>
+                            <input type="text" id="searchTeacherInput" class="search-input"
+                                placeholder="Search by name, email, subject...">
+                        </div>
+                        <span class="item-count-badge" id="teachersCountBadge">0 Teachers</span>
+                        <button type="button" id="openAddTeacherBtn" class="btn-primary-action">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">person_add</span>
+                            <span>Register New Teacher</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="teachersTable">
+                        <thead>
+                            <tr>
+                                <th>Teacher Name</th>
+                                <th>Official Email (Teacher User ID)</th>
+                                <th>Assigned Subject</th>
+                                <th>Class Teacher Status &amp; Assigned Section</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-table-row">
+                                    <div class="spinner-pulse"></div>
+                                    <div>Loading faculty directory from database...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. SECTIONS & GRADES PANEL (Parent Container with Nested Student Roster) -->
+            <section id="panelSections" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSections">
+                <div class="section-toolbar">
+                    <div class="toolbar-title-group">
+                        <h2>Sections &amp; Grades Management</h2>
+                        <p>Parent container with nested student rosters from <code>sections_db</code> &amp;
+                            <code>students_db</code>
+                        </p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <span class="item-count-badge" id="sectionsCountBadge">0 Sections</span>
+                        <button type="button" id="openAddSectionBtn" class="btn-primary-action">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span>
+                            <span>Add New Section</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Accordion Containers for Sections -->
+                <div class="school-group-container">
+                    <button type="button" class="accordion-btn active" data-target="primarySections">
+                        <div class="accordion-title-group">
+                            <span class="material-symbols-outlined accordion-icon">child_care</span>
+                            <span class="accordion-title-text">Primary School (Grades 1-5)</span>
+                        </div>
+                        <span class="material-symbols-outlined accordion-chevron">expand_more</span>
+                    </button>
+                    <div id="primarySections" class="accordion-content show">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30%;">Grade Level</th>
+                                        <th style="width: 30%;">Section Name</th>
+                                        <th style="width: 20%;">Total Students</th>
+                                        <th style="text-align: right; width: 20%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sectionsTableBodyPrimary"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-group-container">
+                    <button type="button" class="accordion-btn active" data-target="middleSections">
+                        <div class="accordion-title-group">
+                            <span class="material-symbols-outlined accordion-icon">school</span>
+                            <span class="accordion-title-text">Middle School (Grades 6-8)</span>
+                        </div>
+                        <span class="material-symbols-outlined accordion-chevron">expand_more</span>
+                    </button>
+                    <div id="middleSections" class="accordion-content show">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30%;">Grade Level</th>
+                                        <th style="width: 30%;">Section Name</th>
+                                        <th style="width: 20%;">Total Students</th>
+                                        <th style="text-align: right; width: 20%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sectionsTableBodyMiddle"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-group-container">
+                    <button type="button" class="accordion-btn active" data-target="highSections">
+                        <div class="accordion-title-group">
+                            <span class="material-symbols-outlined accordion-icon">workspace_premium</span>
+                            <span class="accordion-title-text">High School (Grades 9-10)</span>
+                        </div>
+                        <span class="material-symbols-outlined accordion-chevron">expand_more</span>
+                    </button>
+                    <div id="highSections" class="accordion-content show">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30%;">Grade Level</th>
+                                        <th style="width: 30%;">Section Name</th>
+                                        <th style="width: 20%;">Total Students</th>
+                                        <th style="text-align: right; width: 20%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sectionsTableBodyHigh"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-group-container">
+                    <button type="button" class="accordion-btn active" data-target="collegeSections">
+                        <div class="accordion-title-group">
+                            <span class="material-symbols-outlined accordion-icon">school</span>
+                            <span class="accordion-title-text">College / Senior Secondary (Grades 11-12)</span>
+                        </div>
+                        <span class="material-symbols-outlined accordion-chevron">expand_more</span>
+                    </button>
+                    <div id="collegeSections" class="accordion-content show">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 30%;">Grade Level</th>
+                                        <th style="width: 30%;">Section Name</th>
+                                        <th style="width: 20%;">Total Students</th>
+                                        <th style="text-align: right; width: 20%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sectionsTableBodyCollege"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ATTENDANCE LOGS PANEL -->
+            <section id="panelAttendance" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnAttendance">
+                <div class="section-toolbar">
+                    <div class="toolbar-title-group">
+                        <h2>Attendance Registers, 12-Month Logs &amp; Data Retention Engine</h2>
+                        <p>Restricted to <strong>12 Rolling Calendar Months</strong> with <strong>Automated 12-Month Purge Policy</strong></p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <select id="adminMonthPicker" class="field-select" style="min-width: 180px; font-weight: 700;" aria-label="Select rolling month">
+                            <!-- Populated with rolling 12 months -->
+                        </select>
+                        <button type="button" id="toggleSortOrderBtn" class="btn-secondary-action" title="Toggle sort order">
+                            <span class="material-symbols-outlined" style="font-size: 18px;" id="sortOrderIcon">arrow_downward</span>
+                            <span id="sortOrderText">Newest First</span>
+                        </button>
+                        <button type="button" id="refreshAttendanceBtn" class="btn-secondary-action">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+                            <span>Refresh Logs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Monthly Attendance Summary Metrics Cards -->
+                <div class="kpi-grid" style="margin-top: 20px; margin-bottom: 20px;">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box kpi-icon-teachers">
+                            <span class="material-symbols-outlined">today</span>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-value" id="monthActiveDays">0</span>
+                            <span class="kpi-label">Active School Days</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box kpi-icon-students">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-value" id="monthTotalPresents">0</span>
+                            <span class="kpi-label">Total Presents</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box" style="background: #fee2e2; color: #dc2626;">
+                            <span class="material-symbols-outlined">cancel</span>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-value" id="monthTotalAbsents">0</span>
+                            <span class="kpi-label">Total Absents</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box kpi-icon-attendance">
+                            <span class="material-symbols-outlined">pie_chart</span>
+                        </div>
+                        <div class="kpi-content">
+                            <span class="kpi-value" id="monthAttendanceRate">0.0%</span>
+                            <span class="kpi-label">Monthly Attendance Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auto-Deletion Verification Panel -->
+                <div class="retention-verification-panel" style="margin-bottom: 24px; padding: 20px; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 14px;">
+                        <div>
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                                <span class="material-symbols-outlined" style="color: var(--secondary);">auto_delete</span>
+                                Automated 12-Month Data Retention Verification Engine
+                            </h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                                Records older than 12 months are automatically purged from database. Test and trigger manual cleanup below.
+                            </p>
+                        </div>
+                        <button type="button" id="triggerRetentionCleanupBtn" class="btn-danger-action">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">delete_sweep</span>
+                            <span>Run Retention Cleanup</span>
+                        </button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                        <div style="padding: 12px 16px; background: var(--surface-container-low); border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+                            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total DB Records</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-main);" id="retentionTotalRecords">0</div>
+                        </div>
+                        <div style="padding: 12px 16px; background: #fee2e2; border-radius: var(--radius-md); border: 1px solid #fca5a5;">
+                            <div style="font-size: 0.78rem; font-weight: 700; color: #991b1b; text-transform: uppercase;">Older than 12 Months (Expired)</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #dc2626;" id="retentionExpiredRecords">0</div>
+                        </div>
+                    </div>
+
+                    <div id="retentionConsole" style="background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 0.82rem; padding: 12px 16px; border-radius: var(--radius-md); display: none;">
+                        <div id="retentionConsoleLog">> Standing by for retention execution...</div>
+                    </div>
+                </div>
+
+                <!-- Day-Level Attendance Accordion (populated by JS) -->
+                <div id="attendanceDayAccordionContainer">
+                    <div class="empty-table-row" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                        <span class="material-symbols-outlined" style="font-size: 48px; color: var(--outline);">event_note</span>
+                        <div style="margin-top: 8px;">Select a month to load attendance records grouped by day and division.</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- MODALS -->
+    <!-- ========================================================================= -->
+
+    <!-- Teacher Modal (Add / Edit with Dynamic Class Assignment Dropdown) -->
+    <div id="teacherModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: var(--primary-light);">person</span>
+                    <span id="teacherModalTitle">Register New Faculty Teacher</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="teacherModal">&times;</button>
+            </div>
+            <form id="teacherForm">
+                <input type="hidden" id="teacherIdField">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="teacherFullName" class="field-label">Full Name *</label>
+                        <input type="text" id="teacherFullName" class="field-input" placeholder="e.g. Dr. Sarah Connor"
+                            required>
+                    </div>
+                    <div class="form-field">
+                        <label for="teacherEmail" class="field-label">Official Email (Teacher User ID) *</label>
+                        <input type="email" id="teacherEmail" class="field-input"
+                            placeholder="e.g. teacher@institution.edu" required>
+                    </div>
+                    <div class="form-field" id="teacherPasswordGroup">
+                        <label for="teacherPassword" class="field-label">Initial Password</label>
+                        <input type="password" id="teacherPassword" class="field-input"
+                            placeholder="Default: teacher123">
+                    </div>
+                    <div class="form-field">
+                        <label for="teacherSubject" class="field-label">Assigned Subject *</label>
+                        <input type="text" id="teacherSubject" class="field-input"
+                            placeholder="e.g. Physics, Mathematics" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="teacherClassStatus" class="field-label">Is Designated Class Teacher? *</label>
+                        <select id="teacherClassStatus" class="field-select" required>
+                            <option value="0">Yes (0 - Designated Class Teacher)</option>
+                            <option value="1" selected>No (1 - Subject Faculty Only)</option>
+                        </select>
+                    </div>
+                    <!-- DYNAMIC DROPDOWN: Appears when is_class_teacher === 0 -->
+                    <div class="form-field" id="teacherSectionAssignGroup" style="display: none;">
+                        <label for="teacherAssignedSectionSelect" class="field-label">Assign to Manage Class / Section
+                            *</label>
+                        <select id="teacherAssignedSectionSelect" class="field-select">
+                            <!-- Populated dynamically from sections_db -->
+                        </select>
+                        <small style="color: var(--text-subtle); font-size: 0.78rem;">Select which section this teacher
+                            is designated as Class Teacher for.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-action" data-close="teacherModal">Cancel</button>
+                    <button type="submit" class="btn-primary-action" id="saveTeacherBtn">Save Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Modal (Add / Edit - Bound to Specific Section) -->
+    <div id="studentModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: var(--secondary);">school</span>
+                    <span id="studentModalTitle">Enroll Student in Section</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="studentModal">&times;</button>
+            </div>
+            <form id="studentForm">
+                <input type="hidden" id="studentIdField">
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="studentFirstName" class="field-label">First Name *</label>
+                            <input type="text" id="studentFirstName" class="field-input" placeholder="e.g. Sumit"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label for="studentSurname" class="field-label">Surname *</label>
+                            <input type="text" id="studentSurname" class="field-input" placeholder="e.g. Mallick"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="studentFatherName" class="field-label">Father's Name</label>
+                        <input type="text" id="studentFatherName" class="field-input" placeholder="e.g. Ramesh">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="studentRollNumber" class="field-label">Roll Number *</label>
+                            <input type="text" id="studentRollNumber" class="field-input" placeholder="e.g. 10A001"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label for="studentMobile" class="field-label">Parent Mobile</label>
+                            <input type="tel" id="studentMobile" class="field-input" placeholder="e.g. +91 9876543210" maxlength="15" pattern="^\+?[0-9\s\-]{10,15}$" title="Please enter a valid 10-15 digit mobile number (e.g. +91 9876543210)">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="studentSectionSelect" class="field-label">Bound Section *</label>
+                        <select id="studentSectionSelect" class="field-select" required>
+                            <!-- Dynamically loaded & pre-filled -->
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-action" data-close="studentModal">Cancel</button>
+                    <button type="submit" class="btn-primary-action" id="saveStudentBtn">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Section Modal (Add / Edit) -->
+    <div id="sectionModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: var(--primary);">class</span>
+                    <span id="sectionModalTitle">Add New Section</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="sectionModal">&times;</button>
+            </div>
+            <form id="sectionForm">
+                <input type="hidden" id="sectionIdField">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="sectionGrade" class="field-label">Grade Level *</label>
+                        <input type="text" id="sectionGrade" class="field-input" placeholder="e.g. Grade 10" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="sectionName" class="field-label">Section Identifier *</label>
+                        <input type="text" id="sectionName" class="field-input" placeholder="e.g. Section A" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-action" data-close="sectionModal">Cancel</button>
+                    <button type="submit" class="btn-primary-action" id="saveSectionBtn">Save Section</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div id="resetPassModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: #d97706;">key</span>
+                    <span>Reset Teacher Password</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="resetPassModal">&times;</button>
+            </div>
+            <form id="resetPassForm">
+                <input type="hidden" id="resetPassTeacherId">
+                <div class="modal-body">
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">
+                        Resetting password for: <strong id="resetPassTeacherEmail"></strong>
+                    </p>
+                    <div class="form-field">
+                        <label for="newTeacherPassword" class="field-label">New Password *</label>
+                        <input type="password" id="newTeacherPassword" class="field-input"
+                            placeholder="Enter new password" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-action" data-close="resetPassModal">Cancel</button>
+                    <button type="submit" class="btn-primary-action">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Factory Reset Modal -->
+    <div id="wipeModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: var(--danger);">warning</span>
+                    <span style="color: var(--danger);">End of Year Factory Reset</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="wipeModal">&times;</button>
+            </div>
+            <form id="wipeForm">
+                <div class="modal-body">
+                    <p style="font-size: 0.9rem; color: var(--danger); font-weight: bold; margin-bottom: 10px;">
+                        WARNING: This will permanently DELETE all Students, Sections, and Attendance records!
+                    </p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                        This action cannot be undone. To proceed, please enter your Master Password.
+                    </p>
+                    <div class="form-field">
+                        <label for="wipePassword" class="field-label">Master Password *</label>
+                        <input type="password" id="wipePassword" class="field-input" placeholder="Enter Master Password"
+                            required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary-action" data-close="wipeModal">Cancel</button>
+                    <button type="submit" class="btn-danger-action">Execute Wipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-box success" role="status" aria-live="polite">
+        <span class="material-symbols-outlined" id="toastIcon">check_circle</span>
+        <span id="toastText">Action completed successfully.</span>
+    </div>
+
+    <!-- Admin Controller Script -->
+    <script src="/js/views/admin.js"></script>
+</body>
+
+</html>
+
+

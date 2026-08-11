@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="eSchool - Intelligent Education Platform and Multi-Database Academic Management Hub.">
+    <title>eSchool - Intelligent School Management & Attendance Hub</title>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/home.css">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Background Orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <!-- Top Navigation App Bar -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-wrapper">
+            <!-- Brand Logo & Title -->
+            <a href="/public/home.html" class="brand-group" aria-label="eSchool Home">
+                <img src="/logo.png" alt="eSchool Logo" class="brand-logo"
+                    onerror="this.style.display='none'; document.getElementById('svgBrandLogo').style.display='inline-flex';">
+                <div id="svgBrandLogo"
+                    style="display:none; align-items:center; justify-content:center; width:44px; height:44px; background:#00236f; color:#6ffbbe; border-radius:12px; font-weight:800; font-size:1.3rem;">
+                    eS</div>
+                <div class="brand-title">
+                    <span class="brand-name">e<span style="color: var(--primary);">School</span></span>
+                    <span class="brand-tag">Academic Precision</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="/public/home.html" class="nav-link active">Home</a></li>
+                    <li><a href="#portals" class="nav-link">Portals</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="/public/privacy.html" class="nav-link">Privacy Policy</a></li>
+                    <li><a href="/public/terms.html" class="nav-link">Terms of Use</a></li>
+                </ul>
+            </nav>
+
+            <!-- Navigation Actions & Live Session Indicator -->
+            <div class="nav-actions">
+                <div class="session-chip" title="Current Academic Year">
+                    <span class="pulse-dot"></span>
+                    <span>Session 2026–2027</span>
+                </div>
+
+
+                <a href="#portals" class="btn-primary-pill">
+                    <span>Access Portals</span>
+                    <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+                </a>
+
+                <button id="hamburgerBtn" class="hamburger-btn" aria-label="Toggle Menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="hero-badge-tag">High-Performance Multi-DB Engine</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Smart Management for <br>
+                    <span class="gradient-text">Modern Education</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Streamline institutional attendance, teacher workflows, and student records with our unified,
+                    multi-database educational architecture.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#portals" class="btn-hero-primary">
+                        <span>Select Your Portal</span>
+                        <span class="material-symbols-outlined">login</span>
+                    </a>
+                    <a href="#features" class="btn-hero-secondary">
+                        <span>Explore Capabilities</span>
+                        <span class="material-symbols-outlined">dashboard_customize</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Platform Metrics Ribbon -->
+        <section class="container" aria-label="Key Platform Metrics">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">5,000+</div>
+                    <div class="stat-label">Enrolled Students</div>
+                    <div class="stat-badge">Active Roster</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">1000+</div>
+                    <div class="stat-label">Faculty Members</div>
+                    <div class="stat-badge">Verified Staff</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">99.98%</div>
+                    <div class="stat-label">Attendance Accuracy</div>
+                    <div class="stat-badge">Real-Time Sync</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value">5 DBs</div>
+                    <div class="stat-label">Federated Architecture</div>
+                    <div class="stat-badge">&lt; 15ms Latency</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access Portals Grid Section -->
+        <section id="portals" class="section-wrapper">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Institutional Gateways</span>
+                    <h2 class="section-title">Role-Based Access Portals</h2>
+                    <p class="section-description">
+                        Select your dedicated operational portal below to log in, review attendance, and manage academic
+                        workloads.
+                    </p>
+                </div>
+
+                <div class="portals-grid">
+                    <!-- Teacher Portal Card -->
+                    <div class="portal-card teacher-theme">
+                        <div class="portal-header">
+                            <div class="portal-icon-box">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 32px;">cast_for_education</span>
+                            </div>
+                            <span class="role-chip">Faculty Access</span>
+                        </div>
+
+                        <h3 class="portal-title">Teacher Portal</h3>
+                        <p class="portal-description">
+                            Mark section attendance in one click, generate rosters, and update subject assignments.
+                        </p>
+
+                        <ul class="portal-features-list">
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Fast 1-click section attendance register</span>
+                            </li>
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Class teacher designation workflow</span>
+                            </li>
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Subject notes & grade reporting</span>
+                            </li>
+                        </ul>
+
+                        <a href="/public/login.html?role=Teacher" class="portal-action-btn">
+                            <span>Login as Teacher</span>
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <!-- Admin Dashboard Card -->
+                    <div class="portal-card admin-theme">
+                        <div class="portal-header">
+                            <div class="portal-icon-box">
+                                <span class="material-symbols-outlined"
+                                    style="font-size: 32px;">admin_panel_settings</span>
+                            </div>
+                            <span class="role-chip">Control Hub</span>
+                        </div>
+
+                        <h3 class="portal-title">Admin Dashboard</h3>
+                        <p class="portal-description">
+                            Central administration to manage staff credentials, student enrollment, sections, and global routes.
+                        </p>
+
+                        <ul class="portal-features-list">
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Global database routing & sync monitor</span>
+                            </li>
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Section & grade level configuration</span>
+                            </li>
+                            <li class="portal-feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Comprehensive audit logs & reporting</span>
+                            </li>
+                        </ul>
+
+                        <a href="/public/login.html?role=Administrator" class="portal-action-btn">
+                            <span>Login as Administrator</span>
+                            <span class="material-symbols-outlined">shield_person</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture & Capabilities Highlights -->
+        <section id="features" class="section-wrapper" style="background: rgba(255, 255, 255, 0.6);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">System Architecture</span>
+                    <h2 class="section-title">Engineered for Academic Precision</h2>
+                    <p class="section-description">
+                        Designed with modularity, high availability, and rapid indexed queries across distributed school
+                        databases.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">database</span>
+                        </div>
+                        <h3 class="feature-heading">5-Database Isolation</h3>
+                        <p class="feature-text">
+                            Dedicated schemas for sections, faculty, students, attendance records, and central routing
+                            to eliminate resource contention.
+                        </p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <h3 class="feature-heading">Instant Query Routing</h3>
+                        <p class="feature-text">
+                            The <code>main_db.global_routes</code> engine resolves user authentication and target
+                            records in sub-millisecond execution time.
+                        </p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                        <h3 class="feature-heading">Enterprise Security</h3>
+                        <p class="feature-text">
+                            Role-based access control (RBAC), password hashing, and strict database constraints
+                            safeguard institutional records.
+                        </p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">fact_check</span>
+                        </div>
+                        <h3 class="feature-heading">Automated Attendance</h3>
+                        <p class="feature-text">
+                            Daily section registers support present, absent, late, and half-day statuses with duplicate
+                            protection constraints.
+                        </p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">insights</span>
+                        </div>
+                        <h3 class="feature-heading">Stored Procedures & Views</h3>
+                        <p class="feature-text">
+                            Pre-compiled SQL views like <code>vw_student_roster</code> and stored procedures deliver
+                            real-time aggregate reports on demand.
+                        </p>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="feature-icon-wrapper">
+                            <span class="material-symbols-outlined">devices</span>
+                        </div>
+                        <h3 class="feature-heading">Responsive & Touch-Ready</h3>
+                        <p class="feature-text">
+                            Optimized for desktop computers, classroom tablets, and teacher smartphones with seamless
+                            cross-device compatibility.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Status Quick Panel -->
+        <section id="system-status" class="container" style="margin-bottom: 70px;">
+            <div class="glass-panel"
+                style="border-radius: var(--radius-xl); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 24px;">
+                <div style="display: flex; align-items: center; gap: 18px;">
+                    <div
+                        style="width: 52px; height: 52px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); color: var(--secondary); display: flex; align-items: center; justify-content: center;">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">check_circle</span>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;">All Educational Services
+                            Operational</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Multi-database connections
+                            active: <code>sections_db</code>, <code>teachers_db</code>, <code>students_db</code>,
+                            <code>attendance_db</code>, <code>main_db</code>.
+                        </p>
+                    </div>
+                </div>
+                <button id="viewDiagnosticsBtn" class="btn-hero-secondary"
+                    style="padding: 10px 20px; font-size: 0.9rem;">
+                    <span>System Info</span>
+                    <span class="material-symbols-outlined" style="font-size: 18px;">terminal</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div
+                        style="display: flex; align-items: center; gap: 10px; color: white; font-weight: 800; font-size: 1.3rem;">
+                        <span class="material-symbols-outlined" style="color: var(--secondary-fixed);">school</span>
+                        <span>eSchool</span>
+                    </div>
+                    <p>
+                        Empowering educational institutions with high-performance database management, seamless
+                        attendance tracking, and intuitive administrative tools.
+                    </p>
+                </div>
+
+                <div>
+                    <h5 class="footer-col-title">Portals</h5>
+                    <ul class="footer-links">
+                        <li><a href="/public/login.html?role=Teacher">Teacher Portal</a></li>
+                        <li><a href="/public/login.html?role=Administrator">Administrator Hub</a></li>
+                        <li><a href="/teacher/teacher.html">Faculty Attendance Console</a></li>
+                        <li><a href="/public/contact.html">Campus Helpdesk</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer-col-title">Legal & Policies</h5>
+                    <ul class="footer-links">
+                        <li><a href="/public/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/public/terms.html">Terms of Use</a></li>
+                        <li><a href="/public/contact.html">Support &amp; Inquiries</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer-col-title">Institution</h5>
+                    <ul class="footer-links">
+                        <li><a href="/public/contact.html">Appa Public School</a></li>
+                        <li><a href="/public/contact.html">Kalaburagi Campus</a></li>
+                        <li><a href="mailto:apskalaburgi@gmail.com">apskalaburgi@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Appa Public School, Kalaburagi. All rights reserved.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="/public/privacy.html">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="/public/terms.html">Terms of Use</a>
+                    <span>•</span>
+                    <a href="/public/contact.html">Contact &amp; Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- System Settings & Diagnostics Modal -->
+    <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">System Settings &amp; Diagnostics</h3>
+                <button id="closeSettingsBtn" class="modal-close-btn" aria-label="Close Settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section-title">Diagnostic Utilities</div>
+                <div class="modal-action-row">
+                    <button id="spellBBtn" class="btn-modal-action">
+                        <span>Spell B Academic Module</span>
+                        <span class="material-symbols-outlined" style="font-size: 18px;">spellcheck</span>
+                    </button>
+                    <a href="/public/login.html?role=Administrator" class="btn-modal-action" style="text-decoration:none;">
+                        <span>Administrator Console</span>
+                        <span class="material-symbols-outlined" style="font-size: 18px;">admin_panel_settings</span>
+                    </a>
+                </div>
+
+                <div class="modal-section-title">Federated Database Status</div>
+                <div class="diagnostics-box">
+                    <div class="diagnostic-item"><span>sections_db:</span> <strong style="color:#10b981;">CONNECTED
+                            (OK)</strong></div>
+                    <div class="diagnostic-item"><span>teachers_db:</span> <strong style="color:#10b981;">CONNECTED
+                            (OK)</strong></div>
+                    <div class="diagnostic-item"><span>students_db:</span> <strong style="color:#10b981;">CONNECTED
+                            (OK)</strong></div>
+                    <div class="diagnostic-item"><span>attendance_db:</span> <strong style="color:#10b981;">CONNECTED
+                            (OK)</strong></div>
+                    <div class="diagnostic-item"><span>main_db:</span> <strong style="color:#10b981;">ROUTING
+                            ACTIVE</strong></div>
+                    <div class="diagnostic-item"><span>System Year:</span> <strong>2026</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Toast Notification -->
+    <div id="toastNotice" class="toast-notice" role="status" aria-live="polite">
+        <span class="material-symbols-outlined" style="color: #34d399;">info</span>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <!-- Page Logic Script -->
+    <script src="/js/views/home.js"></script>
+</body>
+
+</html>
+
+

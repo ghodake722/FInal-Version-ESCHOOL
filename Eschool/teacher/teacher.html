@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="eSchool Faculty Portal - Class Teacher Attendance Management & Academic Console.">
+    <title>eSchool - Faculty & Teacher Portal</title>
+
+    <!-- Client-Side Authorization Guard -->
+    <script>
+        (function() {
+            const token = localStorage.getItem('token') || sessionStorage.getItem('auth_token');
+            const role = localStorage.getItem('user_role') || sessionStorage.getItem('auth_role');
+            if (!token || role !== 'Teacher') {
+                window.location.replace('login.html?role=Teacher');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/teacher.css">
+</head>
+<body>
+
+    <!-- Header Bar -->
+    <header class="teacher-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="/public/home.html" class="brand-back-btn" title="Return to Home Portal" aria-label="Home Portal">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span>Portal Home</span>
+                </a>
+                <img src="/logo.png" alt="eSchool Logo" class="brand-logo-img" onerror="this.style.display='none';">
+                <div>
+                    <h1 class="brand-title">Faculty &amp; Teacher Portal</h1>
+                    <span class="brand-sub-title" id="welcomeHeaderBanner" style="font-weight: 600; color: #2563eb;">Welcome back, Faculty Member</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="teacher-role-badge" id="teacherBadgeContainer">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">cast_for_education</span>
+                    <span id="teacherNameDisplay">Faculty Member</span>
+                    <span class="designation-chip" id="teacherDesignationChip">Subject Faculty</span>
+                </div>
+                <button type="button" id="teacherLogoutBtn" class="btn-logout" title="Sign Out of Faculty Portal">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">logout</span>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="teacher-main">
+
+        <!-- 1. Faculty Profile Hero Card -->
+        <section class="glass-card hero-profile-card">
+            <div class="profile-left">
+                <div class="teacher-avatar-box" id="teacherAvatarBadge">FM</div>
+                <div class="profile-info">
+                    <div class="profile-title-row">
+                        <h2 class="teacher-full-name" id="heroTeacherName">Faculty Member</h2>
+                        <span class="status-indicator-badge" id="heroClassTeacherStatus">
+                            <span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                            <span id="heroClassTeacherText">Faculty Member</span>
+                        </span>
+                    </div>
+                    <div class="profile-meta-grid">
+                        <div class="meta-item">
+                            <span class="material-symbols-outlined meta-icon">mail</span>
+                            <span id="heroTeacherEmail">teacher@institution.edu</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="material-symbols-outlined meta-icon">menu_book</span>
+                            <span>Assigned Subject: <strong id="heroTeacherSubject">Physics</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="material-symbols-outlined meta-icon">badge</span>
+                            <span>Teacher ID: <strong id="heroTeacherId">#1</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-right">
+                <div class="assignment-box" id="heroAssignmentBox">
+                    <div class="assignment-header">
+                        <span class="material-symbols-outlined" style="color: var(--secondary);">class</span>
+                        <span class="assignment-title">Assigned Classroom</span>
+                    </div>
+                    <div class="assignment-value" id="heroAssignedClassText">Grade 10 - Section A</div>
+                    <div class="assignment-note">Authorized to record and manage daily student attendance.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CLASS TEACHER VIEW: MANAGE CLASS ATTENDANCE -->
+        <section id="classTeacherAttendanceSection" class="active-module-container">
+            
+            <!-- Module Toolbar -->
+            <div class="glass-card module-toolbar-card">
+                <div class="module-title-box">
+                    <div class="module-icon-box">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">fact_check</span>
+                    </div>
+                    <div>
+                        <h3 class="module-title" id="classRegisterHeading">Grade 10 - Section A Attendance Register</h3>
+                        <p class="module-subtitle">Record and submit real-time attendance for students in your assigned section into <code>attendance_db</code></p>
+                    </div>
+                </div>
+
+                <div class="toolbar-controls">
+                    <div class="date-select-group">
+                        <label for="teacherAttendanceDatePicker" class="control-label">Attendance Date:</label>
+                        <input type="date" id="teacherAttendanceDatePicker" class="date-picker-input" aria-label="Select attendance register date">
+                    </div>
+                    <button type="button" id="refreshClassAttendanceBtn" class="btn-refresh" title="Reload Class Records">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" id="markAllPresentBtn" class="btn-batch-present" title="Mark All Enrolled Students as Present">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">done_all</span>
+                        <span>Mark All Present</span>
+                    </button>
+                    <!-- SUBMIT & LOCK ATTENDANCE TO ADMIN BUTTON -->
+                    <button type="button" id="submitAttendanceToAdminBtn" class="btn-submit-lock" title="Finalize and send attendance report to Admin">
+                        <span class="material-symbols-outlined" id="submitLockIcon" style="font-size: 18px;">send_and_archive</span>
+                        <span id="submitLockText">Submit Attendance to Admin</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submission Status Banner -->
+            <div id="attendanceSubmissionBanner" class="submission-banner-card glass-card">
+                <div class="submission-banner-content">
+                    <span class="material-symbols-outlined" id="submissionStatusIcon" style="font-size: 24px; color: #d97706;">pending_actions</span>
+                    <div>
+                        <div class="submission-title" id="submissionStatusTitle">Draft Mode &bull; Attendance In-Progress</div>
+                        <div class="submission-desc" id="submissionStatusDesc">Attendance has not been submitted to Admin yet. Click <strong>Submit Attendance to Admin</strong> to lock records and send the finalized report.</div>
+                    </div>
+                </div>
+                <div id="submissionTimestampBadge" class="submission-time-badge" style="display: none;">
+                    Submitted: <strong id="submissionTimeText">--</strong>
+                </div>
+            </div>
+
+            <!-- Attendance Metrics Summary: Total Students Present (../..) -->
+            <div class="metrics-grid" aria-label="Class Attendance Statistics">
+                <!-- Present KPI (../..) -->
+                <div class="metric-card present-theme">
+                    <div class="metric-icon-box present-icon">
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value-row">
+                            <span class="metric-main-val" id="kpiPresentCount">0 / 0</span>
+                            <span class="metric-pill" id="kpiPresentPercent">0%</span>
+                        </div>
+                        <span class="metric-label">Total Students Present</span>
+                    </div>
+                </div>
+
+                <!-- Absent KPI -->
+                <div class="metric-card absent-theme">
+                    <div class="metric-icon-box absent-icon">
+                        <span class="material-symbols-outlined">cancel</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value-row">
+                            <span class="metric-main-val" id="kpiAbsentCount">0</span>
+                        </div>
+                        <span class="metric-label">Absent Students</span>
+                    </div>
+                </div>
+
+                <!-- Late KPI -->
+                <div class="metric-card late-theme">
+                    <div class="metric-icon-box late-icon">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value-row">
+                            <span class="metric-main-val" id="kpiLateCount">0</span>
+                        </div>
+                        <span class="metric-label">Late Arrivals</span>
+                    </div>
+                </div>
+
+                <!-- Half Day KPI -->
+                <div class="metric-card halfday-theme">
+                    <div class="metric-icon-box halfday-icon">
+                        <span class="material-symbols-outlined">hourglass_bottom</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value-row">
+                            <span class="metric-main-val" id="kpiHalfDayCount">0</span>
+                        </div>
+                        <span class="metric-label">Half Day Logs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Students Attendance Register Table -->
+            <div class="glass-card table-card">
+                <div class="table-card-header">
+                    <div>
+                        <h4 class="table-title">Class Student Register</h4>
+                        <p class="table-subtitle">Select status (Present [Green], Absent [Red], Late [Orange], Half Day [Blue]) for each student</p>
+                    </div>
+                    <div class="table-header-actions">
+                        <div class="search-input-box">
+                            <span class="material-symbols-outlined search-icon">search</span>
+                            <input type="text" id="searchClassStudentInput" class="search-input" placeholder="Search by name or roll no...">
+                        </div>
+                        <span class="enrolled-badge" id="classEnrolledBadge">0 Students</span>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="classAttendanceTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 14%;">Roll Number</th>
+                                <th style="width: 26%;">Student Name</th>
+                                <th style="width: 20%;">Father's Name</th>
+                                <th style="width: 16%;">Parent Contact</th>
+                                <th style="width: 12%;">Attendance State</th>
+                                <th style="text-align: right; width: 12%;">Mark Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classAttendanceTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-table-row">
+                                    <div class="spinner-pulse"></div>
+                                    <div>Loading class students from students_db and attendance_db...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NON-CLASS TEACHER (SUBJECT FACULTY) VIEW -->
+        <section id="nonClassTeacherSection" class="glass-card non-class-teacher-card" style="display: none;">
+            <div class="notice-icon-box">
+                <span class="material-symbols-outlined" style="font-size: 48px; color: var(--primary-light);">info</span>
+            </div>
+            <div class="notice-content">
+                <h3 class="notice-heading">Subject Faculty Account</h3>
+                <p class="notice-body">
+                    You are registered as a <strong>Subject Teacher</strong> for <span id="nonClassSubjectName">General Studies</span>.
+                    Daily classroom attendance recording is restricted to designated <strong>Class Teachers</strong>.
+                </p>
+                <div class="notice-guidelines">
+                    <div class="guideline-item">
+                        <span class="material-symbols-outlined" style="color: var(--secondary);">task_alt</span>
+                        <span>To become a designated Class Teacher, please contact your School Administrator.</span>
+                    </div>
+                    <div class="guideline-item">
+                        <span class="material-symbols-outlined" style="color: var(--secondary);">task_alt</span>
+                        <span>Your subject curriculum and academic schedules are managed directly by the department head.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Submit & Lock Confirmation Modal -->
+    <div id="submitConfirmModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: #059669;">send_and_archive</span>
+                    <span>Submit &amp; Lock Attendance Report</span>
+                </div>
+                <button type="button" class="modal-close-btn" data-close="submitConfirmModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.5;">
+                    Are you ready to submit the finalized attendance report for <strong id="confirmModalClassName">Grade 10 - Section A</strong> on <strong id="confirmModalDate">Today</strong>?
+                </p>
+                <div style="background: var(--surface-container-low); border: 1px solid var(--border-light); border-radius: 8px; padding: 12px 16px; margin-top: 8px;">
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Summary to be Sent to Administrator:</div>
+                    <div style="font-size: 0.84rem; color: var(--text-muted);" id="confirmModalSummary">
+                        Present: 0 | Absent: 0 | Late: 0 | Half Day: 0
+                    </div>
+                </div>
+                <p style="font-size: 0.82rem; color: #ba1a1a; margin-top: 10px;">
+                    <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">lock</span>
+                    <strong>Note:</strong> Once submitted, the attendance register will be locked and sent directly to <code>admin.html</code>.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary-action" data-close="submitConfirmModal">Cancel</button>
+                <button type="button" class="btn-primary-action" id="confirmFinalSubmitBtn" style="background: linear-gradient(135deg, #059669, #10b981);">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">lock_clock</span>
+                    <span>Confirm &amp; Dispatch to Admin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-box success" role="status" aria-live="polite">
+        <span class="material-symbols-outlined" id="toastIcon">check_circle</span>
+        <span id="toastText">Action completed successfully.</span>
+    </div>
+
+    <!-- Teacher Controller Script -->
+    <script src="/js/views/teacher.js"></script>
+</body>
+</html>
+
+
+

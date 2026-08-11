@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="eSchool Portal Login - Dedicated role-based authentication gateway for faculty teachers, school administrators, and root superintendents.">
+    <title>eSchool - Portal Authentication</title>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=swap" rel="stylesheet">
+
+    <!-- Login Stylesheet -->
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/login.css">
+</head>
+<body>
+
+    <!-- Dynamic Mesh Ambient Gradient Background -->
+    <div class="mesh-gradient-bg"></div>
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="login-header-bar">
+        <a href="home.html#portals" id="backToHomeBtn" class="back-home-link" aria-label="Return to eSchool Portal Selection">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+            <span>Switch Portal / Back to Home</span>
+        </a>
+
+        <div class="header-status-badge" title="Federated Database Services Active">
+            <span class="status-dot"></span>
+            <span>eSchool Gateway 2026</span>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="login-main-wrapper">
+        <div class="login-container">
+            <div class="login-glass-card">
+                
+                <!-- Card Header with Brand Logo -->
+                <div class="card-header">
+                    <div class="brand-logo-wrap">
+                        <img src="/logo.png" alt="eSchool Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('loginFallbackBadge').style.display='inline-flex';">
+                        <div id="loginFallbackBadge" class="brand-fallback-badge">eS</div>
+                    </div>
+
+                    <!-- Role Badge Indicator (Locked to the selected gateway) -->
+                    <div id="roleContextBadge" class="role-context-badge teacher">
+                        <span class="material-symbols-outlined" style="font-size: 15px;" id="badgeIcon">cast_for_education</span>
+                        <span id="badgeText">Faculty & Teacher Portal</span>
+                    </div>
+
+                    <h1 id="loginPageTitle" class="login-title">Faculty Sign In</h1>
+                    <p id="loginPageSubtitle" class="login-subtitle">Mark section attendance, manage rosters & academic records.</p>
+                </div>
+
+                <!-- Dynamic Alert Banner -->
+                <div id="authAlertBanner" class="alert-banner error" role="alert">
+                    <span class="material-symbols-outlined" id="alertIcon">error</span>
+                    <span id="alertMessage">Authentication error occurred.</span>
+                </div>
+
+                <!-- Login Authentication Form -->
+                <form id="loginForm" class="auth-form" novalidate>
+                    
+                    <!-- Username / Email Input Group -->
+                    <div class="form-group">
+                        <label for="authUsername" id="usernameLabel" class="form-label">
+                            <span id="usernameLabelText">Teacher User ID / Official Email</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined input-icon-left" id="usernameIcon">mail</span>
+                            <input 
+                                type="text" 
+                                id="authUsername" 
+                                name="username" 
+                                class="form-input" 
+                                placeholder="e.g. teacher@institution.edu" 
+                                required 
+                                autocomplete="username"
+                                spellcheck="false"
+                            >
+                        </div>
+                        <small id="usernameHelp" class="form-helper-hint">
+                            <span class="material-symbols-outlined" style="font-size: 14px;">info</span>
+                            <span id="usernameHelpText">Enter your registered institutional faculty email address.</span>
+                        </small>
+                    </div>
+
+                    <!-- Password Input Group -->
+                    <div class="form-group">
+                        <div class="form-label-row">
+                            <label for="authPassword" id="passwordLabel" class="form-label">
+                                <span id="passwordLabelText">Password</span>
+                            </label>
+                            <a href="#" id="forgotPasswordBtn" class="forgot-password-link">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined input-icon-left">lock</span>
+                            <input 
+                                type="password" 
+                                id="authPassword" 
+                                name="password" 
+                                class="form-input has-right-btn" 
+                                placeholder="Enter your password" 
+                                required 
+                                autocomplete="current-password"
+                            >
+                            <button type="button" id="togglePasswordBtn" class="toggle-password-btn" aria-label="Toggle password visibility" title="Show password">
+                                <span class="material-symbols-outlined" id="togglePasswordIcon" style="font-size: 20px;">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Preferences -->
+                    <div class="form-options-row">
+                        <label class="remember-me-label" for="rememberMeCheckbox">
+                            <input type="checkbox" id="rememberMeCheckbox" class="custom-checkbox">
+                            <span>Remember User ID</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitLoginBtn" class="btn-submit-login">
+                        <div id="submitSpinner" class="spinner-icon"></div>
+                        <span id="submitBtnText">Sign In to eSchool</span>
+                        <span class="material-symbols-outlined" id="submitBtnIcon" style="font-size: 18px;">arrow_forward</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        <div class="footer-content">
+            <div class="footer-brand-text">
+                <span class="material-symbols-outlined" style="color: var(--secondary); font-size: 20px;">school</span>
+                <span>Appa Public School, Kalaburagi</span>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2026 Appa Public School. All rights reserved.
+            </div>
+            <ul class="footer-links">
+                <li class="footer-link-item"><a href="/public/privacy.html">Privacy Policy</a></li>
+                <li class="footer-link-item"><a href="/public/terms.html">Terms of Use</a></li>
+                <li class="footer-link-item"><a href="/public/contact.html">Contact &amp; Support</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Help / Forgot Password Modal -->
+    <div id="helpModal" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="modal-content-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-symbols-outlined" style="color: var(--primary-light);">contact_support</span>
+                    <span>Account Assistance</span>
+                </div>
+                <button type="button" id="closeHelpModalBtn" class="modal-close-btn" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="modal-body-text">
+                Faculty and Administrator account security, credential resets, and role assignments are managed directly through the School Administration Desk.
+            </div>
+            <div class="modal-contact-card">
+                <div><strong>Official Email:</strong> apskalaburgi@gmail.com</div>
+                <div><strong>Support Hours:</strong> Monday – Saturday | 8:30 AM – 4:30 PM IST</div>
+                <div><strong>Campus:</strong> Appa Public School, Kalaburagi</div>
+            </div>
+            <button type="button" id="helpModalOkBtn" class="btn-submit-login" style="margin-top: 0; width: 100%;">
+                <span>Acknowledge & Return</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Client-Side Controller -->
+    <script src="/js/views/login.js"></script>
+</body>
+</html>
+
+
+

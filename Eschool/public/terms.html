@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terms of Use - Appa Public School, Kalaburagi Digital Management Portal.">
+    <title>Terms of Use - Appa Public School, Kalaburagi</title>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..700,0..1,0&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00236f;
+            --primary-light: #2563eb;
+            --secondary: #006c49;
+            --surface-bg: #f8f9ff;
+            --surface-card: rgba(255, 255, 255, 0.94);
+            --surface-container-low: #eff4ff;
+            --text-main: #0b1c30;
+            --text-muted: #475569;
+            --border-light: rgba(197, 197, 211, 0.6);
+            --shadow-md: 0 12px 32px -6px rgba(0, 35, 111, 0.08);
+            --radius-md: 12px;
+            --radius-xl: 20px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--surface-bg);
+            background-image:
+                radial-gradient(at 10% 15%, rgba(147, 197, 253, 0.35) 0px, transparent 50%),
+                radial-gradient(at 85% 10%, rgba(110, 231, 183, 0.28) 0px, transparent 48%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--surface-container-low);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-back-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 36px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .terms-card {
+            background: var(--surface-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .badge-effective {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            margin-bottom: 16px;
+        }
+
+        h1.terms-title {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .terms-location {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-block {
+            margin-bottom: 32px;
+        }
+
+        h2.section-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2.section-heading .material-symbols-outlined {
+            color: var(--primary-light);
+            font-size: 22px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: #334155;
+            font-size: 0.96rem;
+        }
+
+        ul {
+            margin: 12px 0 16px 24px;
+            color: #334155;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 16px 0;
+            font-size: 0.92rem;
+            color: #92400e;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-light);
+            padding: 20px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .terms-card { padding: 24px; }
+            h1.terms-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-wrap">
+            <a href="/public/home.html" class="brand-link">
+                <img src="/logo.png" alt="Appa Public School Logo" class="brand-logo" onerror="this.style.display='none'">
+                <div>
+                    <div class="brand-name">Appa Public School</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Kalaburagi, Karnataka</div>
+                </div>
+            </a>
+            <a href="/public/home.html" class="nav-back-btn">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span>Return to Home</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="terms-card">
+            <span class="badge-effective">
+                <span class="material-symbols-outlined" style="font-size: 16px;">gavel</span>
+                <span>Effective Date: August 9, 2026</span>
+            </span>
+
+            <h1 class="terms-title">Terms of Use</h1>
+            <div class="terms-location">Location: Kalaburagi, Karnataka, India</div>
+
+            <!-- 1. Acceptance of Terms -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">handshake</span>
+                    <span>1. Acceptance of Terms</span>
+                </h2>
+                <p>
+                    By accessing or logging into the Appa Public School web portal, all users (administrators, teachers, students, and parents) agree to comply with these Terms of Use.
+                </p>
+            </div>
+
+            <!-- 2. Authorized Account Access -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">vpn_key</span>
+                    <span>2. Authorized Account Access</span>
+                </h2>
+                <ul>
+                    <li><strong>Credential Protection:</strong> Users are strictly responsible for preserving the confidentiality of their login credentials (user ID and password).</li>
+                    <li><strong>Role Restrictions:</strong> Users must only access features designated for their role. Any attempt to bypass access controls, tamper with system URLs (such as attempting direct access to <code>admin.html</code> or <code>myadmin.html</code>), or inspect unauthorized API endpoints is a direct violation of school policy and will result in immediate account revocation.</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>Notice:</strong> All unauthorized login attempts and URL bypass violations are logged with IP timestamps and subject to disciplinary review.
+                </div>
+            </div>
+
+            <!-- 3. Prohibited Activities -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">block</span>
+                    <span>3. Prohibited Activities</span>
+                </h2>
+                <p>Users agree not to:</p>
+                <ul>
+                    <li>Attempt SQL injection, unauthorized script execution, or brute-force attacks against school databases.</li>
+                    <li>Falsify attendance records, grades, or teacher identification details.</li>
+                    <li>Share login credentials with unauthorized third parties.</li>
+                </ul>
+            </div>
+
+            <!-- 4. System Modifications & Maintenance -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">build</span>
+                    <span>4. System Modifications &amp; Maintenance</span>
+                </h2>
+                <p>
+                    Appa Public School reserves the right to modify, update, or clear temporary database logs, student rosters, or user permissions at any time during routine system maintenance or academic roll-overs.
+                </p>
+            </div>
+
+            <!-- 5. Limitation of Liability -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">shield</span>
+                    <span>5. Limitation of Liability</span>
+                </h2>
+                <p>
+                    This portal is provided for internal school administrative convenience. While strict technical measures are implemented to ensure high performance and data availability, Appa Public School is not liable for temporary service interruptions caused by network connectivity issues or scheduled system updates.
+                </p>
+            </div>
+
+            <!-- 6. Governing Law -->
+            <div class="section-block">
+                <h2 class="section-heading">
+                    <span class="material-symbols-outlined">account_balance</span>
+                    <span>6. Governing Law</span>
+                </h2>
+                <p>
+                    These terms are governed by the laws of India. Any disputes arising from the use of this portal fall under the jurisdiction of the local courts in Kalaburagi, Karnataka.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/public/privacy.html">Privacy Policy</a>
+            <span>&bull;</span>
+            <a href="/public/terms.html">Terms of Use</a>
+            <span>&bull;</span>
+            <a href="/public/contact.html">Contact &amp; Support</a>
+        </div>
+        <div>&copy; 2026 Appa Public School, Kalaburagi. All rights reserved.</div>
+    </footer>
+
+</body>
+</html>
+
+
+
